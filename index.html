@@ -486,6 +486,53 @@ td .muted,.muted{color:var(--muted)}
 :root[data-theme="light"] .featured-case-visual{background:rgba(0,147,184,.07)}
 :root[data-theme="light"] .case-kpi{background:rgba(255,255,255,.7)}
 @media (max-width:860px){.featured-case{grid-template-columns:1fr}}
+/* NOVO — Responsivo mobile: sem corte, sem rolagem horizontal e sem tremida */
+html,body{overflow-x:hidden}
+@media (max-width:860px){
+  .header-inner{gap:14px}
+  .hero-chart-card{right:8px;top:-14px}
+  .chip-skills{left:8px}
+  .chip-location{right:8px}
+  .search-box input,.sort-select,.form-group input,.form-group textarea{font-size:1rem}
+}
+@media (max-width:560px){
+  .header-inner{gap:12px}
+  .hero-grid{gap:44px}
+  .hero h1{font-size:clamp(2.15rem,11vw,2.6rem)}
+  .hero-lead{font-size:1.02rem}
+  .eyebrow,.section-tag{letter-spacing:.16em;max-width:100%}
+  .hero-meta{row-gap:16px}
+  .hero-meta div{flex:1 1 42%;min-width:0;padding-right:14px;margin-right:14px}
+  .hero-meta strong{font-size:.88rem;overflow-wrap:anywhere}
+  .hero-visual{width:min(100%,430px)}
+  .chip{max-width:calc(100% - 16px);font-size:.78rem;padding:8px 11px;animation:none}
+  .chip-skills{left:8px;bottom:74px}
+  .chip-location{right:8px;top:34px}
+  .featured-case{padding:24px 20px}
+  .featured-case-actions .btn{flex:1 1 150px;justify-content:center}
+  .case-bars{height:88px}
+  .kpi-value{font-size:1.7rem}
+  .kpi-card{padding:20px 16px}
+  .table-wrap{overflow-x:hidden}
+  table{min-width:0}
+  thead th,tbody td{padding:12px;font-size:.88rem;overflow-wrap:anywhere}
+  thead th{letter-spacing:.08em}
+  .filter-btn{padding:10px 16px;min-height:44px}
+  .page-btn{min-width:38px;height:38px;padding:0 10px}
+  .contact-item{padding:20px}
+  .contact-icon{width:48px;height:48px}
+  .timeline-card{padding:22px}
+  .back-top{right:14px;bottom:14px;width:46px;height:46px}
+  .site-footer nav ul{gap:12px}
+}
+@media (max-width:480px){
+  .case-kpis{grid-template-columns:1fr}
+  .hero-meta div{flex-basis:100%;border-right:none;margin-right:0;padding-right:0}
+}
+@media (max-width:380px){
+  .eyebrow,.section-tag{font-size:.68rem;letter-spacing:.13em}
+  section{padding:64px 0}
+}
 </style>
 </head>
 <body>
@@ -1078,7 +1125,9 @@ td .muted,.muted{color:var(--muted)}
     function stop() { running = false; if (raf) cancelAnimationFrame(raf); }
 
     resize(); seed();
-    window.addEventListener('resize', function () { resize(); seed(); }, { passive: true });
+    /* NOVO — Debounce no resize para a barra de endereço do celular não fazer o canvas tremer/pular */
+    var resizeTimer = null;
+    window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { resize(); seed(); }, 150); }, { passive: true });
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
     start();
   })();
